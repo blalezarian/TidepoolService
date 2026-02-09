@@ -657,6 +657,71 @@ class PersistedPumpEventTests: XCTestCase {
         )
     }
 
+    // MARK: - Replace Component
+
+    func testDataReplaceInfusionSet() {
+        let pumpEvent = PersistedPumpEvent(date: Self.dateFormatter.date(from: "2020-01-02T03:00:23Z")!,
+                                           persistedDate: Self.dateFormatter.date(from: "2020-01-02T03:00:23Z")!,
+                                           dose: nil,
+                                           isUploaded: false,
+                                           objectIDURL: URL(string: "x-coredata:///PumpEvent/18CF3948-0B3D-4B12-8BFE-14986B0E6784")!,
+                                           raw: "18CF3948-0B3D-4B12-8BFE-14986B0E6784".data(using: .utf8),
+                                           title: nil,
+                                           type: .replaceComponent(componentType: .infusionSet))
+        let data = pumpEvent.data(for: "2B03D96C-6F5D-4140-99CD-80C3E64D6011", hostIdentifier: "Loop", hostVersion: "1.2.3")
+        XCTAssertFalse(data.isEmpty, "Infusion set change should produce datum(s), not be silently dropped")
+        let json = String(data: try! Self.encoder.encode(data), encoding: .utf8)!
+        XCTAssertTrue(json.contains("\"subType\" : \"prime\""), "Infusion set change should map to prime device event")
+        XCTAssertTrue(json.contains("\"primeTarget\" : \"cannula\""), "Infusion set change should target cannula")
+    }
+
+    func testDataReplaceReservoir() {
+        let pumpEvent = PersistedPumpEvent(date: Self.dateFormatter.date(from: "2020-01-02T03:00:23Z")!,
+                                           persistedDate: Self.dateFormatter.date(from: "2020-01-02T03:00:23Z")!,
+                                           dose: nil,
+                                           isUploaded: false,
+                                           objectIDURL: URL(string: "x-coredata:///PumpEvent/18CF3948-0B3D-4B12-8BFE-14986B0E6784")!,
+                                           raw: "18CF3948-0B3D-4B12-8BFE-14986B0E6784".data(using: .utf8),
+                                           title: nil,
+                                           type: .replaceComponent(componentType: .reservoir))
+        let data = pumpEvent.data(for: "2B03D96C-6F5D-4140-99CD-80C3E64D6011", hostIdentifier: "Loop", hostVersion: "1.2.3")
+        XCTAssertFalse(data.isEmpty, "Reservoir change should produce datum(s), not be silently dropped")
+        let json = String(data: try! Self.encoder.encode(data), encoding: .utf8)!
+        XCTAssertTrue(json.contains("\"subType\" : \"reservoirChange\""), "Reservoir change should map to reservoirChange device event")
+    }
+
+    func testDataReplacePump() {
+        let pumpEvent = PersistedPumpEvent(date: Self.dateFormatter.date(from: "2020-01-02T03:00:23Z")!,
+                                           persistedDate: Self.dateFormatter.date(from: "2020-01-02T03:00:23Z")!,
+                                           dose: nil,
+                                           isUploaded: false,
+                                           objectIDURL: URL(string: "x-coredata:///PumpEvent/18CF3948-0B3D-4B12-8BFE-14986B0E6784")!,
+                                           raw: "18CF3948-0B3D-4B12-8BFE-14986B0E6784".data(using: .utf8),
+                                           title: nil,
+                                           type: .replaceComponent(componentType: .pump))
+        let data = pumpEvent.data(for: "2B03D96C-6F5D-4140-99CD-80C3E64D6011", hostIdentifier: "Loop", hostVersion: "1.2.3")
+        XCTAssertFalse(data.isEmpty, "Pump replacement should produce datum(s), not be silently dropped")
+        let json = String(data: try! Self.encoder.encode(data), encoding: .utf8)!
+        XCTAssertTrue(json.contains("\"subType\" : \"reservoirChange\""), "Pump replacement should map to reservoirChange device event")
+    }
+
+    func testDataReplaceReservoirWithSuspend() {
+        let pumpEvent = PersistedPumpEvent(date: Self.dateFormatter.date(from: "2020-01-02T03:00:23Z")!,
+                                           persistedDate: Self.dateFormatter.date(from: "2020-01-02T03:00:23Z")!,
+                                           dose: DoseEntry(suspendDate: Self.dateFormatter.date(from: "2020-01-02T03:00:23Z")!,
+                                                           automatic: true),
+                                           isUploaded: false,
+                                           objectIDURL: URL(string: "x-coredata:///PumpEvent/18CF3948-0B3D-4B12-8BFE-14986B0E6784")!,
+                                           raw: "18CF3948-0B3D-4B12-8BFE-14986B0E6784".data(using: .utf8),
+                                           title: nil,
+                                           type: .replaceComponent(componentType: .reservoir))
+        let data = pumpEvent.data(for: "2B03D96C-6F5D-4140-99CD-80C3E64D6011", hostIdentifier: "Loop", hostVersion: "1.2.3")
+        XCTAssertEqual(data.count, 2, "Should produce both a suspend status and a reservoirChange datum")
+        let json = String(data: try! Self.encoder.encode(data), encoding: .utf8)!
+        XCTAssertTrue(json.contains("\"status\" : \"suspended\""), "Should include suspend status")
+        XCTAssertTrue(json.contains("\"subType\" : \"reservoirChange\""), "Should include reservoirChange")
+    }
+
     func testDataTempBasal() {
         let pumpEvent = PersistedPumpEvent(date: Self.dateFormatter.date(from: "2020-01-02T03:00:23Z")!,
                                            persistedDate: Self.dateFormatter.date(from: "2020-01-02T03:00:23Z")!,

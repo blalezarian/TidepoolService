@@ -51,6 +51,8 @@ extension PersistedPumpEvent: IdentifiableDatum {
             return dataForAlarmClear(for: userId, hostIdentifier: hostIdentifier, hostVersion: hostVersion)
         case .prime:
             return dataForPrime(for: userId, hostIdentifier: hostIdentifier, hostVersion: hostVersion)
+        case .replaceComponent(let componentType):
+            return dataForReplaceComponent(componentType, for: userId, hostIdentifier: hostIdentifier, hostVersion: hostVersion)
         case .resume:
             return dataForResume(for: userId, hostIdentifier: hostIdentifier, hostVersion: hostVersion)
         case .rewind:
@@ -112,6 +114,35 @@ extension PersistedPumpEvent: IdentifiableDatum {
                                 payload: datumPayload,
                                 origin: origin)
         data.append(datum)
+
+        if dose?.type == .resume {
+            data.append(contentsOf: dataForResume(for: userId, hostIdentifier: hostIdentifier, hostVersion: hostVersion))
+        }
+        return data
+    }
+
+    private func dataForReplaceComponent(_ componentType: ReplaceableComponent, for userId: String, hostIdentifier: String, hostVersion: String) -> [TDatum] {
+        var data: [TDatum] = []
+        if dose?.type == .suspend {
+            data.append(contentsOf: dataForSuspend(for: userId, hostIdentifier: hostIdentifier, hostVersion: hostVersion))
+        }
+
+        switch componentType {
+        case .infusionSet:
+            var datum = TPrimeDeviceEventDatum(time: date, target: .cannula)
+            let origin = datumOrigin(for: resolvedIdentifier(for: TPrimeDeviceEventDatum.self), hostIdentifier: hostIdentifier, hostVersion: hostVersion)
+            datum = datum.adornWith(id: datumId(for: userId, type: TPrimeDeviceEventDatum.self),
+                                    payload: datumPayload,
+                                    origin: origin)
+            data.append(datum)
+        case .reservoir, .pump:
+            var datum = TReservoirChangeDeviceEventDatum(time: date)
+            let origin = datumOrigin(for: resolvedIdentifier(for: TReservoirChangeDeviceEventDatum.self), hostIdentifier: hostIdentifier, hostVersion: hostVersion)
+            datum = datum.adornWith(id: datumId(for: userId, type: TReservoirChangeDeviceEventDatum.self),
+                                    payload: datumPayload,
+                                    origin: origin)
+            data.append(datum)
+        }
 
         if dose?.type == .resume {
             data.append(contentsOf: dataForResume(for: userId, hostIdentifier: hostIdentifier, hostVersion: hostVersion))
