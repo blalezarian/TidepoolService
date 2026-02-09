@@ -30,6 +30,8 @@
 		A97A60FB243818C900AD69A5 /* TDatum.swift in Sources */ = {isa = PBXBuildFile; fileRef = A97A60FA243818C900AD69A5 /* TDatum.swift */; };
 		A98737CB2788DAE400A6A23D /* PersistedPumpEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A98737CA2788DAE400A6A23D /* PersistedPumpEvent.swift */; };
 		A98737CD2788E61400A6A23D /* InsulinType.swift in Sources */ = {isa = PBXBuildFile; fileRef = A98737CC2788E61400A6A23D /* InsulinType.swift */; };
+		BD0001022D671A0000B95AED /* TemporaryScheduleOverride.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0001012D671A0000B95AED /* TemporaryScheduleOverride.swift */; };
+		BD0001042D671A0000B95AED /* TemporaryScheduleOverrideTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0001032D671A0000B95AED /* TemporaryScheduleOverrideTests.swift */; };
 		A9A53E2F271508D80050C0B1 /* String.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9A53E2E271508D80050C0B1 /* String.swift */; };
 		A9D10DB827AB2CCF00814B7B /* SyncAlertObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9D10DB727AB2CCF00814B7B /* SyncAlertObject.swift */; };
 		A9D1107C242289720091C620 /* HKUnit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9D1107B242289720091C620 /* HKUnit.swift */; };
@@ -165,6 +167,8 @@
 		A97A60FA243818C900AD69A5 /* TDatum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TDatum.swift; sourceTree = "<group>"; };
 		A98737CA2788DAE400A6A23D /* PersistedPumpEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistedPumpEvent.swift; sourceTree = "<group>"; };
 		A98737CC2788E61400A6A23D /* InsulinType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsulinType.swift; sourceTree = "<group>"; };
+		BD0001012D671A0000B95AED /* TemporaryScheduleOverride.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemporaryScheduleOverride.swift; sourceTree = "<group>"; };
+		BD0001032D671A0000B95AED /* TemporaryScheduleOverrideTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemporaryScheduleOverrideTests.swift; sourceTree = "<group>"; };
 		A9A53E2E271508D80050C0B1 /* String.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = String.swift; sourceTree = "<group>"; };
 		A9BF371C2418195C008D7F34 /* TidepoolKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = TidepoolKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A9BF371E24181977008D7F34 /* TidepoolKitUI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = TidepoolKitUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -283,6 +287,7 @@
 				A9A53E2E271508D80050C0B1 /* String.swift */,
 				A9309CA62435987000E02268 /* SyncCarbObject.swift */,
 				A97A60FA243818C900AD69A5 /* TDatum.swift */,
+				BD0001012D671A0000B95AED /* TemporaryScheduleOverride.swift */,
 				A9752A9C270B972D00E50750 /* TimeInterval.swift */,
 				A9D10DB727AB2CCF00814B7B /* SyncAlertObject.swift */,
 			);
@@ -317,6 +322,7 @@
 				A9E8C60A272C721F00016E2E /* StoredSettingsTests.swift */,
 				A95FF4A527AC865D0099BF68 /* SyncAlertObjectTests.swift */,
 				A9E8C60C272C723400016E2E /* SyncCarbObjectTests.swift */,
+				BD0001032D671A0000B95AED /* TemporaryScheduleOverrideTests.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -716,6 +722,7 @@
 				A9309CA72435987000E02268 /* SyncCarbObject.swift in Sources */,
 				A9A53E2F271508D80050C0B1 /* String.swift in Sources */,
 				A98737CB2788DAE400A6A23D /* PersistedPumpEvent.swift in Sources */,
+				BD0001022D671A0000B95AED /* TemporaryScheduleOverride.swift in Sources */,
 				A9752A8F270B763C00E50750 /* StoredSettings.swift in Sources */,
 				A9F9F317271A046E00D19374 /* StoredCarbEntry.swift in Sources */,
 				A9D1AC9D27B1E3C6008C5A12 /* DoseEntry.swift in Sources */,
@@ -752,6 +759,7 @@
 				A95FF4A627AC865D0099BF68 /* SyncAlertObjectTests.swift in Sources */,
 				A9672B5926E82EBA0025B0CD /* StoredGlucoseSampleTests.swift in Sources */,
 				A979F5E5278F5A70004B2547 /* PersistedPumpEventTests.swift in Sources */,
+				BD0001042D671A0000B95AED /* TemporaryScheduleOverrideTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

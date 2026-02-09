@@ -278,8 +278,20 @@ extension TidepoolService: TLogging {
 extension TidepoolService: RemoteDataService {
 
     public func uploadTemporaryOverrideData(updated: [TemporaryScheduleOverride], deleted: [TemporaryScheduleOverride], completion: @escaping (Result<Bool, Error>) -> Void) {
-        // TODO: Implement
-        completion(.success(true))
+        guard let userId = userId, let hostIdentifier = hostIdentifier, let hostVersion = hostVersion else {
+            completion(.failure(TidepoolServiceError.configuration))
+            return
+        }
+
+        Task {
+            do {
+                let updatedUploaded = try await createData(updated.map { $0.datum(for: userId, hostIdentifier: hostIdentifier, hostVersion: hostVersion) })
+                let deletedUploaded = try await deleteData(withSelectors: deleted.map { $0.selector })
+                completion(.success(updatedUploaded || deletedUploaded))
+            } catch {
+                completion(.failure(error))
+            }
+        }
     }
 
     public var alertDataLimit: Int? { return 1000 }
@@ -616,7 +628,11 @@ extension TidepoolService: RemoteDataService {
     }
 
     public func uploadCgmEventData(_ stored: [LoopKit.PersistedCgmEvent], completion: @escaping (Result<Bool, Error>) -> Void) {
-        // TODO: Upload sensor/transmitter changes
+        // PersistedCgmEvent types (sensorStart, sensorEnd, transmitterStart, transmitterEnd)
+        // have no matching Tidepool device event datum type. The available Tidepool deviceEvent
+        // subtypes (alarm, calibration, prime, pumpSettingsOverride, reservoirChange, status,
+        // timeChange) do not cover CGM sensor/transmitter lifecycle events.
+        // See: developer.tidepool.org/data-model/device-data/types/deviceEvent
         completion(.success(false))
     }
 
